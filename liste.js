@@ -1,0 +1,8 @@
+// Setzt aus allen gebauten Gebieten die Liste karten.json zusammen. Aufruf: node liste.js <ordner> [<bisheriger stand.json>]
+// Nur wenn alles da ist und kein Gebiet auffaellig geschrumpft ist. Sonst bricht der Bau ab, und die bisherigen Karten bleiben im Netz.
+const fs=require('fs'),[,,O,ALT]=process.argv,LAND=require('./laender.js'),F=1,SOLL=['grund',...Object.keys(LAND)];
+const G={};for(const f of fs.readdirSync(O).filter(f=>f.endsWith('.json')&&!/^(karten|stand)\./.test(f))){const e=JSON.parse(fs.readFileSync(O+'/'+f));G[e.k]=e}const fehlt=SOLL.filter(k=>!G[k]);if(fehlt.length)throw Error('Es fehlen: '+fehlt.join(', '));
+const alt=ALT&&fs.existsSync(ALT)?JSON.parse(fs.readFileSync(ALT)).g:{};for(const k of SOLL){const n=G[k],a=alt[k];if(a)for(const x of['km','abschnitte','orte','tank'])if(n[x]<a[x]*.9)throw Error(k+': '+x+' von '+a[x]+' auf '+n[x]+' gefallen');for(const x of['karte','ort','hoehe'])if(fs.statSync(O+'/'+n[x].d).size!==n[x].b)throw Error(n[x].d+' ist unvollstaendig')}
+const stand=process.env.STAND||new Date().toISOString().slice(0,10),L={f:F,stand,GK:G.grund.karte,LP:{},OP:{},HP:{}};for(const k of SOLL){const g=G[k];if(k!=='grund')L.LP[k]={n:g.n,t:g.t,nb:g.nb,...g.karte};L.OP[k]=g.ort;L.HP[k]=g.hoehe}
+for(const k of SOLL)fs.rmSync(O+'/'+k+'.json');fs.writeFileSync(O+'/karten.json',JSON.stringify(L));fs.writeFileSync('stand.json',JSON.stringify({stand,g:Object.fromEntries(SOLL.map(k=>[k,{km:G[k].km,abschnitte:G[k].abschnitte,orte:G[k].orte,tank:G[k].tank}]))},null,1)+'\n');
+const mb=fs.readdirSync(O).reduce((s,f)=>s+fs.statSync(O+'/'+f).size,0)/1e6;if(mb>900)throw Error('Zu gross fuer GitHub Pages: '+mb.toFixed(0)+' MB');console.log(SOLL.length,'Gebiete, Stand',stand,mb.toFixed(0),'MB');

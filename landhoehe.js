@@ -1,0 +1,9 @@
+// Hoehenmodell (Terrarium-Kacheln, Zoom 12) fuer die ganze Region laden und dekodieren
+const fs=require('fs'),z=require('zlib'),L_=require('./laender.js')[process.argv[2]];const Z=11,N=2**Z;const tx=o=>(o+180)/360*N,ty=a=>(1-Math.asinh(Math.tan(a*Math.PI/180))/Math.PI)/2*N;
+function png(b){let p=8,w,h,ct,d=[];while(p<b.length){const l=b.readUInt32BE(p),t=b.toString('latin1',p+4,p+8),q=b.subarray(p+8,p+8+l);if(t==='IHDR'){w=q.readUInt32BE(0);h=q.readUInt32BE(4);ct=q[9]}if(t==='IDAT')d.push(q);p+=12+l}
+ const B=ct===6?4:3,r=z.inflateSync(Buffer.concat(d)),S=w*B,o=Buffer.alloc(S*h);for(let y=0;y<h;y++){const f=r[y*(S+1)];for(let i=0;i<S;i++){const v=r[y*(S+1)+1+i],a=i>=B?o[y*S+i-B]:0,u=y?o[(y-1)*S+i]:0,c=y&&i>=B?o[(y-1)*S+i-B]:0;let e=0;if(f===1)e=a;else if(f===2)e=u;else if(f===3)e=(a+u)>>1;else if(f===4){const q=a+u-c,A=Math.abs(q-a),U=Math.abs(q-u),C=Math.abs(q-c);e=A<=U&&A<=C?a:U<=C?u:c}o[y*S+i]=v+e}}
+ const H=new Int16Array(w*h);for(let i=0;i<w*h;i++)H[i]=Math.round(o[i*B]*256+o[i*B+1]+o[i*B+2]/256-32768);return H}
+(async()=>{const x0=Math.floor(tx(L_.bb[0])),x1=Math.floor(tx(L_.bb[2])),y0=Math.floor(ty(L_.bb[3])),y1=Math.floor(ty(L_.bb[1])),W=(x1-x0+1)*256,A=new Int16Array(W*(y1-y0+1)*256),J=[];for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)J.push([x,y]);const n=J.length;
+ await Promise.all(Array.from({length:20},async()=>{while(J.length){const [x,y]=J.pop();let r;for(let t=0;t<3;t++){try{r=await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${Z}/${x}/${y}.png`,{signal:AbortSignal.timeout(15000)});if(r.ok)break}catch(e){}}if(!r||!r.ok)throw Error('Kachel fehlt '+x+'/'+y);const H=png(Buffer.from(await r.arrayBuffer()));for(let k=0;k<256;k++)A.set(H.subarray(k*256,k*256+256),((y-y0)*256+k)*W+(x-x0)*256)}}));
+ fs.writeFileSync('pak/'+L_.e+'.bin',Buffer.from(A.buffer));fs.writeFileSync('pak/'+L_.e+'.json',JSON.stringify({x0,y0,W,Z}));console.log(n,'Kacheln')
+})();
