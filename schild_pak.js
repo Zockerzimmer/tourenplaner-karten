@@ -1,5 +1,5 @@
 // Haengt Ausfahrtsschilder und Umweltzonen (schild/*.json aus schild_lesen.js) an Grundkarte und Laenderpakete. Nach jedem mkland.js erneut ausfuehren
-const fs=require('fs'),zlib=require('zlib'),LAND=require('./laender.js'),{grund:GRD}=require('./schnitt.js');
+const fs=require('fs'),zlib=require('zlib'),LAND=require('./laender.js'),{grund:GRD}=require('./schnitt.js'),rad=Math.PI/180;
 const lies=n=>fs.existsSync('schild/'+n+'.json')?JSON.parse(fs.readFileSync('schild/'+n+'.json')):[];
 const rast=n=>fs.existsSync('rast/'+n+'.json')?JSON.parse(fs.readFileSync('rast/'+n+'.json')).map(x=>[+x[0].toFixed(4),+x[1].toFixed(4),x[2],x[3]]):[];
 // Text: Verbindung|Nummer|Name|Ziele|Strassen. Hoechstens drei Ziele, Doppeltes weg
