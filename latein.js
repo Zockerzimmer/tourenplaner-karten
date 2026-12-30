@@ -1,0 +1,9 @@
+// Namen in griechischer oder kyrillischer Schrift in lateinische Buchstaben umschreiben, so wie sie dort auf den Schildern stehen
+const BASIS='а a б b в v г g д d е e ж zh з z и i й y к k л l м m н n о o п p р r с s т t у u ф f х h ц ts ч ch ш sh щ sht ъ a ы y ь y э e ю yu я ya ё yo і i ї yi є ye ґ g',SERB='ж ž ц c ч č ш š ђ đ ј j љ lj њ nj ћ ć џ dž ѓ gj ќ kj ѕ dz',GR='α a β v γ g δ d ε e ζ z η i θ th ι i κ k λ l μ m ν n ξ x ο o π p ρ r σ s ς s τ t υ y φ f χ ch ψ ps ω o';
+const M_=(...s)=>{const m={};for(const t of s){const a=t.split(' ');for(let i=0;i<a.length;i+=2)m[a[i]]=a[i+1]}return m},BG=M_(BASIS),SR=M_(BASIS,SERB),EL=M_(GR);
+const gross=(l,o,n)=>o===o.toLowerCase()?l:n&&n!==n.toLowerCase()?l.toUpperCase():l[0].toUpperCase()+l.slice(1);
+function kyr(w,m){let r='';if(m===BG)w=w.replace(/ия$/,'иа').replace(/ИЯ$/,'ИА');for(let i=0;i<w.length;i++){const c=w[i],k=c.toLowerCase(),l=m[k];r+=l===undefined?c:gross(l,c,w[i+1]||w[i-1]&&(w[i-1]===w[i-1].toLowerCase()?'':w[i-1]))}return r}
+function griech(w){const trema=/[ϊΐϋΰ]/i.test(w),z=w.normalize('NFD').replace(/[\u0300-\u0307\u0309-\u036f]/g,'').replace(/\u0308/g,'\u0308');let r='';for(let i=0;i<z.length;i++){const c=z[i],k=c.toLowerCase();if(c==='\u0308')continue;const n=(z[i+1]||'').toLowerCase(),t=trema&&z[i+2]==='\u0308',nn=z[i+1]||'';let l=EL[k],s=0;if(!t&&k==='ο'&&n==='υ'){l='ou';s=1}else if(!t&&/[αεη]/.test(k)&&n==='υ'){l=EL[k]+(/[βγδζλμνραεηιουω]/.test((z[i+2]||'').toLowerCase()||'x')?'v':'f');s=1}else if(k==='γ'&&/[γξχ]/.test(n))l='n';else if(k==='μ'&&n==='π'&&i===0){l='b';s=1}if(l===undefined){r+=c;continue}r+=gross(l,c,nn);i+=s}return r}
+// serb: serbische und mazedonische Schreibweise statt der bulgarischen
+module.exports=(s,serb)=>/[\u0370-\u03ff\u0400-\u04ff\u1f00-\u1fff]/.test(s)?s.replace(/[\u0370-\u03ff\u1f00-\u1fff]+/g,griech).replace(/[\u0400-\u04ff]+/g,w=>kyr(w,serb?SR:BG)):s;
+module.exports.serb=n=>/serbia|bosnia|montenegro|macedonia|kosovo/.test(n);

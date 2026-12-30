@@ -3,7 +3,7 @@
 # Ergebnis: aus/<gebiet>.json und die Kartendateien daneben. Schon vorhandene Zwischendateien werden nicht noch einmal erzeugt.
 set -euo pipefail
 cd "$(dirname "$0")"; mkdir -p pbf pak tag auto schild rast spur orte hoehe aus log
-[ -f pak/frankreich.gr ] || cp fest/frankreich.gr pak/; cp -n fest/tag/* tag/ 2>/dev/null || true
+cp -n fest/*.gr pak/ 2>/dev/null || true; cp -n fest/tag/* tag/ 2>/dev/null || true
 WO=https://download.geofabrik.de
 laden(){ local n=$1 p w s; p=$(node pfade.js "$n"); [ -f "pbf/$n.osm.pbf" ] && return
  for w in 30 60 180 420 900 5; do curl -fsSL --retry 3 -o "pbf/$n.teil" "$WO/$p-latest.osm.pbf" || { echo "$n: neuer Versuch in $w s"; sleep $w; continue; }
@@ -14,7 +14,7 @@ for g in "$@"; do
  for n in $(node pfade.js --quellen "$g"); do
   if [ "$g" = basis ]; then f=log/$n.basis.gut; else f=log/$n.gut; fi; [ -f "$f" ] && continue; laden "$n"
   if [ "$g" = basis ]; then ln -sf "$n.osm.pbf" "pbf/$n.pbf"; lies "$n" pbflesen auto_lesen schild_lesen rast_lesen spuren_lesen orte_lesen
-  else lies "$n" landlesen landgrenze landwasser landkueste auto_lesen schild_lesen rast_lesen spuren_lesen orte_lesen; fi
+  else lies "$n" landlesen $([ -f "pak/$(node -p "require('./laender.js')['$g'].g").gr" ] || echo landgrenze) landwasser landkueste auto_lesen schild_lesen rast_lesen spuren_lesen orte_lesen; fi
   rm -f "pbf/$n.osm.pbf" "pbf/$n.pbf"; touch "$f"; echo "gelesen $n"; done
  if [ "$g" = basis ]; then [ -f tag/elev.bin ] || node elev3.js; o=grund
  else e=$(node -p "require('./laender.js')['$g'].e"); [ -f "pak/$e.bin" ] || node landhoehe.js "$g"; node --max-old-space-size=6000 landbeil.js "$g"; o=$g; fi

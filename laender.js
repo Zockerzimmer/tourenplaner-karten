@@ -3,6 +3,11 @@ const SARD=(a,o)=>o<10.3&&a>38.5;
 // Frankreich und Spanien sind geteilt wie Italien. q darf mehrere Dateien nennen, g ist der Name der gemeinsamen Grenze
 const KORS=(a,o)=>o>8.2&&a<43.3,FR={z:5,iso:'FR',g:'frankreich',e:'fr.elev',bb:[-5.3,41.2,9.7,51.2],voll:true,f:6},ES={z:8,q:'spain',iso:'ES',e:'ib.elev',bb:[-9.7,35.8,4.5,43.95],voll:true,f:6};
 const BAL=(a,o)=>o>.9&&a<40.3,ESN=(a,o)=>!BAL(a,o)&&(a>=41.3&&o>=-2.5||a>=40.5&&o>=0);
+// Deutschland ausserhalb der Grundkarte, Schnitte bei 50,7 und 52 Grad Nord
+const DE={z:1,iso:'DE',g:'de',e:'de.elev',bb:[5.8,47.2,15.1,55.15],f:6},GB={z:36,iso:'GB',g:'gb',voll:true,f:6},NO={z:14,q:'norway',iso:'NO',g:'no',f:5},SE={z:15,q:'sweden',iso:'SE',g:'se',f:5},FI={z:16,q:'finland',iso:'FI',g:'fi',f:5},PL={z:21,q:'poland',iso:'PL',g:'pl',e:'pl.elev',bb:[14.0,48.9,24.3,54.95],f:6};
+const SCO=(a,o)=>o>-3.05?a>54.98+.8*(o+3.05):o>-3.65?a>54.95:a>54.55,WAL=(a,o)=>!SCO(a,o)&&o<-2.95&&a>51.33&&a<53.37,NIR=(a,o)=>o<-5.35&&a>53.95&&a<55.4&&o>-8.25;
+// alles: Inselstaat, die ganze Datei gehoert dazu. hz: groberes Hoehenmodell im hohen Norden. klein: Zwergstaat, da darf wenig drin sein
+const einf=(z,n,q,iso,bb,nb,x)=>({z,n,q,iso,g:iso.toLowerCase(),e:iso.toLowerCase()+'.elev',bb,f:6,nb,...x});
 module.exports={
 at:{z:0,n:'Österreich',t:'Osten und Süden',q:'austria',iso:'AT',e:'elev',bb:[12.7,45.38,17.2,49.08],f:5,nb:[]},
 ch:{z:2,n:'Schweiz',t:'fehlender Teil um Genf',q:'switzerland',iso:'CH',e:'ch.elev',bb:[5.85,45.75,8.0,47.6],f:5,nb:[]},
@@ -13,7 +18,7 @@ its:{z:3,n:'Italien Süd',q:'italy',iso:'IT',e:'it.elev',bb:[6.55,35.4,18.65,47.
 sar:{z:3,n:'Sardinien',q:'italy',iso:'IT',e:'it.elev',bb:[6.55,35.4,18.65,47.15],voll:true,f:5,nb:[],t:'Insel, Anreise mit der Fähre',teil:(a,o)=>a<41.5&&SARD(a,o)},
 si:{z:6,n:'Slowenien',q:'slovenia',iso:'SI',e:'elev',bb:[12.7,45.38,17.2,49.08],f:5,nb:['at','itn']},
 hr:{z:7,n:'Kroatien',q:'croatia',iso:'HR',e:'hr.elev',bb:[13.3,42.3,19.6,46.65],f:6,nb:['si']},
-frs:{...FR,n:'Frankreich Südost',t:'Alpen, Provence, Côte d’Azur',q:['rhone-alpes','provence-alpes-cote-d-azur','languedoc-roussillon','auvergne','bourgogne','franche-comte'],nb:['ch','itn','fro'],teil:(a,o)=>o>=4.2&&a<46.5&&!KORS(a,o)},
+frs:{...FR,n:'Frankreich Südost',t:'Alpen, Provence, Côte d’Azur',q:['rhone-alpes','provence-alpes-cote-d-azur','languedoc-roussillon','auvergne','bourgogne','franche-comte','monaco'],nb:['ch','itn','fro'],teil:(a,o)=>o>=4.2&&a<46.5&&!KORS(a,o)},
 fro:{...FR,n:'Frankreich Nordost',t:'Elsass, Vogesen, Jura, Burgund',q:['alsace','lorraine','franche-comte','champagne-ardenne','bourgogne','rhone-alpes','picardie'],nb:[],teil:(a,o)=>o>=4.2&&a>=46.5},
 frw:{...FR,n:'Frankreich Südwest',t:'Pyrenäen, Cevennen, Bordeaux Süd',q:['aquitaine','midi-pyrenees','languedoc-roussillon','auvergne','limousin','rhone-alpes'],nb:['frs','frm'],teil:(a,o)=>o<4.2&&a<45},
 frm:{...FR,n:'Frankreich Mitte',t:'Auvergne, Limousin, Atlantik',q:['aquitaine','midi-pyrenees','limousin','auvergne','poitou-charentes','centre','bourgogne','pays-de-la-loire','rhone-alpes'],nb:['frs','fro','frw'],teil:(a,o)=>o<4.2&&a>=45&&a<47.2},
@@ -25,5 +30,50 @@ esw:{...ES,n:'Spanien Nordwest',t:'Picos de Europa, Galicien',nb:['esn'],teil:(a
 esm:{...ES,n:'Spanien Mitte',t:'Madrid bis Valencia',nb:['esn','esw'],teil:(a,o)=>a>=38.7&&a<41.3&&!ESN(a,o)&&!BAL(a,o)},
 ess:{...ES,n:'Spanien Süd',t:'Andalusien, Murcia',nb:['esm','pt'],teil:(a,o)=>a<38.7&&!BAL(a,o)},
 bal:{...ES,n:'Balearen',t:'Mallorca, Ibiza, Menorca',f:5,nb:[],teil:BAL},
-pt:{z:9,n:'Portugal',t:'Festland',q:'portugal',iso:'PT',e:'ib.elev',bb:ES.bb,voll:true,f:6,nb:['esw','esm','ess'],teil:(a,o)=>o>-10&&a>36}};
+des:{...DE,n:'Deutschland Südwest',t:'Eifel, Mosel, Pfalz, Odenwald',q:['rheinland-pfalz','saarland','hessen','baden-wuerttemberg','bayern','nordrhein-westfalen','thueringen'],nb:[],teil:(a,o)=>a<50.7&&o<10},
+deo:{...DE,n:'Deutschland Südost',t:'Franken, Thüringen, Sachsen, Harz',q:['bayern','baden-wuerttemberg','thueringen','sachsen','sachsen-anhalt','brandenburg','niedersachsen','hessen'],nb:[],teil:(a,o)=>a<52&&o>=10},
+dem:{...DE,n:'Deutschland Mitte',t:'Sauerland, Weserbergland, Ruhrgebiet',q:['nordrhein-westfalen','hessen','niedersachsen','thueringen','rheinland-pfalz'],nb:['des','deo'],teil:(a,o)=>a>=50.7&&a<52&&o<10},
+den:{...DE,n:'Deutschland Nordwest',t:'Nordsee, Hamburg, Hannover',q:['niedersachsen','bremen','hamburg','schleswig-holstein','nordrhein-westfalen','mecklenburg-vorpommern','sachsen-anhalt'],nb:['dem'],teil:(a,o)=>a>=52&&o<10.9},
+deb:{...DE,n:'Deutschland Nordost',t:'Ostsee, Berlin, Brandenburg',q:['schleswig-holstein','mecklenburg-vorpommern','brandenburg','sachsen-anhalt','niedersachsen','berlin'],nb:['deo','den'],teil:(a,o)=>a>=52&&o>=10.9},
+pt:{z:9,n:'Portugal',t:'Festland',q:'portugal',iso:'PT',e:'ib.elev',bb:ES.bb,voll:true,f:6,nb:['esw','esm','ess'],teil:(a,o)=>o>-10&&a>36},
+be:einf(10,'Belgien','belgium','BE',[2.5,49.45,6.45,51.55],['des','fro','frp','lu','nl'],{t:'mit den Ardennen'}),
+nl:einf(11,'Niederlande','netherlands','NL',[3.2,50.7,7.3,53.6],['dem','den','be']),
+lu:einf(12,'Luxemburg','luxembourg','LU',[5.7,49.4,6.55,50.2],['des','fro','be'],{f:4}),
+gbs:{...GB,n:'England Süd',t:'London, Cornwall, Cotswolds',q:['england'],e:'gbs.elev',bb:[-6.5,49.85,1.8,52.55],nb:[],teil:(a,o)=>a<52.4&&!WAL(a,o)},
+gbn:{...GB,n:'England Nord',t:'Lake District, Peak District, Yorkshire',q:['england','scotland'],e:'gbn.elev',bb:[-3.7,52.2,1.8,55.9],nb:[],teil:(a,o)=>a>=52.4&&!WAL(a,o)&&!SCO(a,o)&&o>-5},
+gbw:{...GB,n:'Wales',t:'Snowdonia, Brecon Beacons',q:['wales','england'],e:'gbw.elev',bb:[-5.4,51.3,-2.9,53.45],nb:[],teil:WAL},
+gbc:{...GB,n:'Schottland',t:'Highlands, Inseln, Edinburgh',q:['scotland','england'],e:'gbc.elev',bb:[-8.7,54.5,-.6,60.95],nb:[],teil:(a,o)=>SCO(a,o)&&!NIR(a,o)},
+gbi:{...GB,n:'Nordirland',t:'Causeway Coast, Mourne Mountains',q:['ireland-and-northern-ireland'],e:'ie.elev',bb:[-10.8,51.3,-5.3,55.5],nb:['ie'],teil:NIR},
+ie:einf(37,'Irland','ireland-and-northern-ireland','IE',[-10.8,51.3,-5.3,55.5],[]),
+im:einf(40,'Isle of Man','isle-of-man','IM',[-4.9,54.0,-4.25,54.45],[],{alles:true,f:4}),
+dk:einf(13,'Dänemark','denmark','DK',[8.0,54.5,15.25,57.8],['den']),
+ses:{...SE,n:'Schweden Süd',t:'bis Stockholm und Dalarna',e:'ses.elev',bb:[10.9,55.2,19.4,61.1],nb:['dk'],teil:(a,o)=>a<60.8},
+sen:{...SE,n:'Schweden Nord',t:'Jämtland bis Lappland',e:'sen.elev',hz:10,bb:[11.9,60.7,24.3,69.1],nb:['ses','fin'],teil:(a,o)=>a>=60.8},
+nos:{...NO,n:'Norwegen Süd',t:'Fjorde, Trollstigen, Oslo',e:'nos.elev',bb:[4.4,57.9,12.9,63.4],nb:['ses'],teil:(a,o)=>a<63.2},
+non:{...NO,n:'Norwegen Nord',t:'Trondheim, Lofoten, Nordkap',e:'non.elev',hz:10,bb:[7.8,63.1,31.3,71.3],nb:['nos','sen'],teil:(a,o)=>a>=63.2},
+fis:{...FI,n:'Finnland Süd',t:'Helsinki bis Seenplatte',e:'fis.elev',bb:[19.0,59.7,31.7,63.4],nb:['fin'],teil:(a,o)=>a<63.2},
+fin:{...FI,n:'Finnland Nord',t:'Oulu, Lappland, Inari',e:'fin.elev',hz:10,bb:[20.4,63.1,31.0,70.2],nb:['sen','non'],teil:(a,o)=>a>=63.2},
+is:einf(17,'Island','iceland','IS',[-24.7,63.2,-13.3,66.7],[],{alles:true,hz:10,f:4}),
+fo:einf(41,'Färöer','faroe-islands','FO',[-7.8,61.3,-6.1,62.5],[],{alles:true,klein:true,f:4}),
+ee:einf(18,'Estland','estonia','EE',[21.6,57.4,28.3,59.8],['lv']),
+lv:einf(19,'Lettland','latvia','LV',[20.8,55.6,28.3,58.15],['lt','ee']),
+lt:einf(20,'Litauen','lithuania','LT',[20.8,53.8,26.9,56.5],['pln','lv']),
+pls:{...PL,n:'Polen Süd',t:'Sudeten, Tatra, Bieszczady',nb:['deo','cz','sk'],teil:(a,o)=>a<51.4},
+pln:{...PL,n:'Polen Nord',t:'Warschau, Ostsee, Masuren',nb:['deb','pls'],teil:(a,o)=>a>=51.4},
+cz:einf(22,'Tschechien','czech-republic','CZ',[12.0,48.5,18.9,51.1],['deo','at','sk','pls']),
+sk:einf(23,'Slowakei','slovakia','SK',[16.8,47.7,22.6,49.65],['at','cz','hu','pls']),
+hu:einf(24,'Ungarn','hungary','HU',[16.1,45.7,22.95,48.6],['at','si','hr','sk']),
+ro:einf(25,'Rumänien','romania','RO',[20.2,43.6,29.8,48.3],['hu','rs','bg'],{t:'Karpaten, Transfogarascher Hochstraße'}),
+bg:einf(26,'Bulgarien','bulgaria','BG',[22.3,41.2,28.7,44.25],['rs','ro','gr','mk']),
+gr:einf(27,'Griechenland','greece','GR',[19.3,34.7,29.7,41.8],['bg','mk','al']),
+ba:einf(30,'Bosnien und Herzegowina','bosnia-herzegovina','BA',[15.7,42.5,19.7,45.3],['hr']),
+rs:einf(31,'Serbien','serbia','RS',[18.8,42.2,23.05,46.2],['hr','hu','ba']),
+me:einf(32,'Montenegro','montenegro','ME',[18.4,41.8,20.4,43.6],['hr','ba','rs'],{f:5}),
+xk:einf(35,'Kosovo','kosovo','XK',[20.0,41.8,21.85,43.3],['rs','me','al','mk'],{f:5}),
+mk:einf(33,'Nordmazedonien','macedonia','MK',[20.4,40.8,23.1,42.4],['rs','xk','bg'],{f:5}),
+al:einf(34,'Albanien','albania','AL',[19.2,39.6,21.1,42.7],['me','xk','mk'],{f:5}),
+md:einf(39,'Moldau','moldova','MD',[26.6,45.4,30.2,48.55],['ro']),
+ad:einf(38,'Andorra','andorra','AD',[1.38,42.4,1.82,42.68],['frw','esn'],{klein:true,f:3}),
+cy:einf(28,'Zypern','cyprus','CY',[32.2,34.5,34.65,35.75],[],{alles:true,f:5}),
+mt:einf(29,'Malta','malta','MT',[14.15,35.75,14.6,36.1],[],{alles:true,klein:true,f:3})};
 for(const p of Object.values(module.exports)){p.g=p.g||p.q;p.Q=[].concat(p.q)}

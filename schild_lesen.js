@@ -1,5 +1,5 @@
 // Ausfahrten (Nummer, Name, Ziele) und Umweltzonen aus den OSM-Dateien. Aufruf: node schild_lesen.js austria
-const fs=require('fs'),zlib=require('zlib'),name=process.argv[2],T0=Date.now(),fd=fs.openSync('pbf/'+name+'.osm.pbf','r'),size=fs.fstatSync(fd).size;
+const LT=require('./latein.js'),fs=require('fs'),zlib=require('zlib'),name=process.argv[2],T0=Date.now(),fd=fs.openSync('pbf/'+name+'.osm.pbf','r'),size=fs.fstatSync(fd).size;
 const rad=Math.PI/180;let b,p;const vi=()=>{let r=0,m=1,x;do{x=b[p++];r+=(x&127)*m;m*=128}while(x>127);return r},zz=v=>v%2?-(v+1)/2:v/2,skip=w=>{if(w===0)vi();else if(w===1)p+=8;else if(w===2){const n=vi();p+=n}else if(w===5)p+=4};
 const bl=[];{let o=0;const h=Buffer.alloc(4);while(o<size){fs.readSync(fd,h,0,4,o);const n=h.readUInt32BE(0),hb=Buffer.alloc(n);fs.readSync(fd,hb,0,n,o+4);b=hb;p=0;let ty='',ds=0;while(p<n){const t=vi();if(t>>3===1){const l=vi();ty=hb.toString('latin1',p,p+l);p+=l}else if(t>>3===3)ds=vi();else skip(t&7)}if(ty==='OSMData')bl.push([o+4+n,ds]);o+=4+n+ds}}
 function block([o,n]){const q=Buffer.allocUnsafe(n);fs.readSync(fd,q,0,n,o);b=q;p=0;let raw;while(p<n){const t=vi();if((t&7)===2){const l=vi();if(t>>3===1)raw=q.subarray(p,p+l);if(t>>3===3)raw=zlib.inflateSync(q.subarray(p,p+l));p+=l}else skip(t&7)}
@@ -26,5 +26,5 @@ const O=[];let ohne=0;for(const[a,c,lk,jr,d,ref,sy]of L){const A=PO.get(a),C=PO.
 // Ringe schliessen
 const ringe=R=>{const o=[];R=R.map(r=>[...r]);while(R.length){let r=R.pop();for(let g=true;g&&r[0]!==r.at(-1);){g=false;for(let i=0;i<R.length;i++){const q=R[i];if(q[0]===r.at(-1))r=r.concat(q.slice(1));else if(q.at(-1)===r.at(-1))r=r.concat(q.reverse().slice(1));else continue;R.splice(i,1);g=true;break}}o.push(r)}return o.filter(r=>r.length>3&&r[0]===r.at(-1))};
 const ZO=Z.map(z=>({id:z.id,t:z.t,g:ringe(z.R).map(r=>r.map(n=>PO.get(n)).filter(Boolean).map(q=>[+q[0].toFixed(5),+q[1].toFixed(5)]))})).filter(z=>z.g.length);
-fs.mkdirSync('schild',{recursive:true});fs.writeFileSync('schild/'+name+'.json',JSON.stringify(O));fs.writeFileSync('schild/'+name+'.zonen.json',JSON.stringify(ZO));
+fs.mkdirSync('schild',{recursive:true});fs.writeFileSync('schild/'+name+'.json',LT(JSON.stringify(O),LT.serb(name)));fs.writeFileSync('schild/'+name+'.zonen.json',JSON.stringify(ZO));
 console.log(name,((Date.now()-T0)/1000).toFixed(0)+'s Schilder',O.length,'ohne Angabe',ohne,'Zonen',ZO.length);

@@ -3,29 +3,52 @@ on:
   schedule:
     - cron: '17 1 2 * *' # am 2. jedes Monats
   workflow_dispatch:
+    inputs:
+      gebiete:
+        description: 'Leer: alles. Sonst nur diese Gebiete, Teile mit Komma getrennt, z. B. basis,cz sk'
+        default: ''
 permissions:
   contents: read
 concurrency: karten
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { teile: '${{ steps.t.outputs.teile }}' }
+    steps:
+      - id: t
+        env:
+          NUR: ${{ inputs.gebiete }}
+          # Gebiete mit denselben Rohdaten stehen zusammen, dann werden diese nur einmal geladen
+          ALLE: basis,at,ch,itn itm its sar,si hr,frs fro kor,frw frm,frn frp,esn esw esm ess bal,pt ad,des dem,deo,den deb,be lu,nl,gbs gbw gbn gbc,gbi ie im,dk is fo,ses sen,nos non,fis fin,ee lv lt,pls pln,cz sk,hu,ro md,bg,gr cy mt,ba me xk,rs mk al
+        run: |
+          [[ "$NUR" =~ ^[a-z,\ ]*$ ]] || { echo 'Nur Kleinbuchstaben, Komma und Leerzeichen'; exit 1; }
+          echo "teile=$(jq -cn --arg s "${NUR:-$ALLE}" '$s | split(",")')" >> "$GITHUB_OUTPUT"
   bauen:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false # ein gescheiterter Teil laesst sich einzeln wiederholen
       max-parallel: 2 # Geofabrik nicht mit vielen Abrufen gleichzeitig belasten
       matrix:
-        gebiet: [basis, at, ch, itn itm its sar, si, hr, frs fro kor, frw frm, frn frp, esn esw esm ess bal, pt]
+        gebiet: ${{ fromJSON(needs.plan.outputs.teile) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: bash bau.sh ${{ matrix.gebiet }}
+      - env: { GEBIET: '${{ matrix.gebiet }}' }
+        run: bash bau.sh $GEBIET
       - id: name
-        run: echo "n=$(echo '${{ matrix.gebiet }}' | tr ' ' '-')" >> "$GITHUB_OUTPUT"
+        if: always()
+        env: { GEBIET: '${{ matrix.gebiet }}' }
+        run: echo "n=$(echo "$GEBIET" | tr ' ' '-')" >> "$GITHUB_OUTPUT"
+      # Auch wenn ein Gebiet scheitert, zaehlen die davor fertig gebauten
       - uses: actions/upload-artifact@v4
-        with: { name: 'karte-${{ steps.name.outputs.n }}', path: aus, retention-days: 3, if-no-files-found: error }
+        if: always()
+        with: { name: 'karte-${{ steps.name.outputs.n }}', path: aus, retention-days: 3, if-no-files-found: warn, overwrite: true }
   veroeffentlichen:
     needs: bauen
+    if: ${{ !cancelled() && needs.bauen.result != 'skipped' }}
     runs-on: ubuntu-latest
     permissions: { contents: write, pages: write, id-token: write }
     environment: { name: github-pages, url: '${{ steps.p.outputs.page_url }}' }
@@ -35,7 +58,7 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/download-artifact@v4
         with: { pattern: 'karte-*', path: aus, merge-multiple: true }
-      - run: node liste.js aus stand.json
+      - run: node liste.js aus stand.json https://zockerzimmer.github.io/tourenplaner-karten/
       - uses: actions/upload-pages-artifact@v3
         with: { path: aus }
       - id: p
