@@ -10,7 +10,7 @@ const SCO=(a,o)=>o>-3.05?a>54.98+.8*(o+3.05):o>-3.65?a>54.95:a>54.55,WAL=(a,o)=>
 const einf=(z,n,q,iso,bb,nb,x)=>({z,n,q,iso,g:iso.toLowerCase(),e:iso.toLowerCase()+'.elev',bb,f:6,nb,...x});
 module.exports={
 at:{z:0,n:'Österreich',t:'Osten und Süden',q:'austria',iso:'AT',e:'elev',bb:[12.7,45.38,17.2,49.08],f:5,nb:[]},
-ch:{z:2,n:'Schweiz',t:'fehlender Teil um Genf',q:'switzerland',iso:'CH',e:'ch.elev',bb:[5.85,45.75,8.0,47.6],f:5,nb:[]},
+ch:{z:2,n:'Schweiz',t:'Westen: Genf, Lausanne, Wallis West',q:'switzerland',iso:'CH',e:'ch.elev',bb:[5.85,45.75,8.0,47.6],f:5,nb:[]},
 // Italien ist geteilt, damit es am Handy nicht zu schwer wird: Schnitt bei 43,75 und 41,5 Grad Nord, Sardinien fuer sich
 itn:{z:3,n:'Italien Nord',q:'italy',iso:'IT',e:'it.elev',bb:[6.55,35.4,18.65,47.15],voll:true,f:5,nb:[],t:'bis Florenz',teil:(a,o)=>a>=43.75},
 itm:{z:3,n:'Italien Mitte',q:'italy',iso:'IT',e:'it.elev',bb:[6.55,35.4,18.65,47.15],voll:true,f:5,nb:['itn'],t:'Toskana bis Rom',teil:(a,o)=>a<43.75&&a>=41.5},
