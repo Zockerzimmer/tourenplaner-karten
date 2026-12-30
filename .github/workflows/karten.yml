@@ -11,8 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
-      fail-fast: true
-      max-parallel: 4
+      fail-fast: false # ein gescheiterter Teil laesst sich einzeln wiederholen
+      max-parallel: 2 # Geofabrik nicht mit vielen Abrufen gleichzeitig belasten
       matrix:
         gebiet: [basis, at, ch, itn itm its sar, si, hr, frs fro kor, frw frm, frn frp, esn esw esm ess bal, pt]
     steps:
