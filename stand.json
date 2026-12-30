@@ -1,0 +1,407 @@
+{
+ "stand": "2026-12-30",
+ "g": {
+  "grund": {
+   "km": 178155,
+   "abschnitte": 788667,
+   "orte": 17106,
+   "tank": 12559
+  },
+  "at": {
+   "km": 44520,
+   "abschnitte": 109226,
+   "orte": 5250,
+   "tank": 2257
+  },
+  "ch": {
+   "km": 6941,
+   "abschnitte": 26601,
+   "orte": 927,
+   "tank": 741
+  },
+  "itn": {
+   "km": 66155,
+   "abschnitte": 217898,
+   "orte": 4923,
+   "tank": 5497
+  },
+  "itm": {
+   "km": 60317,
+   "abschnitte": 164403,
+   "orte": 2563,
+   "tank": 4829
+  },
+  "its": {
+   "km": 82436,
+   "abschnitte": 211133,
+   "orte": 2770,
+   "tank": 6411
+  },
+  "sar": {
+   "km": 13752,
+   "abschnitte": 39876,
+   "orte": 459,
+   "tank": 653
+  },
+  "si": {
+   "km": 15324,
+   "abschnitte": 33473,
+   "orte": 4835,
+   "tank": 581
+  },
+  "hr": {
+   "km": 32193,
+   "abschnitte": 61832,
+   "orte": 6407,
+   "tank": 957
+  },
+  "frs": {
+   "km": 71942,
+   "abschnitte": 238407,
+   "orte": 4247,
+   "tank": 2294
+  },
+  "fro": {
+   "km": 57367,
+   "abschnitte": 142082,
+   "orte": 6844,
+   "tank": 1123
+  },
+  "frw": {
+   "km": 104852,
+   "abschnitte": 247322,
+   "orte": 6750,
+   "tank": 1967
+  },
+  "frm": {
+   "km": 111644,
+   "abschnitte": 248717,
+   "orte": 5564,
+   "tank": 1647
+  },
+  "frn": {
+   "km": 105636,
+   "abschnitte": 283712,
+   "orte": 6754,
+   "tank": 2045
+  },
+  "frp": {
+   "km": 78117,
+   "abschnitte": 258617,
+   "orte": 7014,
+   "tank": 2330
+  },
+  "kor": {
+   "km": 5139,
+   "abschnitte": 9261,
+   "orte": 478,
+   "tank": 143
+  },
+  "esn": {
+   "km": 41226,
+   "abschnitte": 143389,
+   "orte": 1957,
+   "tank": 2363
+  },
+  "esw": {
+   "km": 79532,
+   "abschnitte": 182869,
+   "orte": 2282,
+   "tank": 2044
+  },
+  "esm": {
+   "km": 69204,
+   "abschnitte": 195817,
+   "orte": 2988,
+   "tank": 3259
+  },
+  "ess": {
+   "km": 57216,
+   "abschnitte": 185399,
+   "orte": 1253,
+   "tank": 3145
+  },
+  "bal": {
+   "km": 3774,
+   "abschnitte": 14839,
+   "orte": 189,
+   "tank": 224
+  },
+  "des": {
+   "km": 47226,
+   "abschnitte": 167632,
+   "orte": 6097,
+   "tank": 2774
+  },
+  "deo": {
+   "km": 65544,
+   "abschnitte": 175961,
+   "orte": 12663,
+   "tank": 3060
+  },
+  "dem": {
+   "km": 42831,
+   "abschnitte": 159104,
+   "orte": 4074,
+   "tank": 3476
+  },
+  "den": {
+   "km": 48839,
+   "abschnitte": 138190,
+   "orte": 5273,
+   "tank": 3423
+  },
+  "deb": {
+   "km": 30497,
+   "abschnitte": 71921,
+   "orte": 3638,
+   "tank": 1379
+  },
+  "pt": {
+   "km": 70922,
+   "abschnitte": 207187,
+   "orte": 4018,
+   "tank": 3330
+  },
+  "be": {
+   "km": 36429,
+   "abschnitte": 123283,
+   "orte": 3366,
+   "tank": 2991
+  },
+  "nl": {
+   "km": 44616,
+   "abschnitte": 200783,
+   "orte": 2458,
+   "tank": 4019
+  },
+  "lu": {
+   "km": 3641,
+   "abschnitte": 11649,
+   "orte": 474,
+   "tank": 241
+  },
+  "gbs": {
+   "km": 69913,
+   "abschnitte": 224067,
+   "orte": 6911,
+   "tank": 3316
+  },
+  "gbn": {
+   "km": 63875,
+   "abschnitte": 208038,
+   "orte": 5895,
+   "tank": 3169
+  },
+  "gbw": {
+   "km": 17622,
+   "abschnitte": 38613,
+   "orte": 1590,
+   "tank": 540
+  },
+  "gbc": {
+   "km": 30786,
+   "abschnitte": 59774,
+   "orte": 2048,
+   "tank": 813
+  },
+  "gbi": {
+   "km": 12827,
+   "abschnitte": 23326,
+   "orte": 365,
+   "tank": 560
+  },
+  "ie": {
+   "km": 52141,
+   "abschnitte": 86574,
+   "orte": 1443,
+   "tank": 1677
+  },
+  "im": {
+   "km": 566,
+   "abschnitte": 1313,
+   "orte": 29,
+   "tank": 21
+  },
+  "dk": {
+   "km": 37707,
+   "abschnitte": 85421,
+   "orte": 1601,
+   "tank": 2145
+  },
+  "ses": {
+   "km": 84947,
+   "abschnitte": 140304,
+   "orte": 2060,
+   "tank": 2742
+  },
+  "sen": {
+   "km": 36943,
+   "abschnitte": 30688,
+   "orte": 830,
+   "tank": 640
+  },
+  "nos": {
+   "km": 47923,
+   "abschnitte": 96937,
+   "orte": 1371,
+   "tank": 1816
+  },
+  "non": {
+   "km": 18845,
+   "abschnitte": 24523,
+   "orte": 534,
+   "tank": 556
+  },
+  "fis": {
+   "km": 59283,
+   "abschnitte": 87559,
+   "orte": 3631,
+   "tank": 1726
+  },
+  "fin": {
+   "km": 30357,
+   "abschnitte": 22057,
+   "orte": 747,
+   "tank": 490
+  },
+  "is": {
+   "km": 11901,
+   "abschnitte": 11697,
+   "orte": 81,
+   "tank": 262
+  },
+  "fo": {
+   "km": 572,
+   "abschnitte": 1200,
+   "orte": 119,
+   "tank": 24
+  },
+  "ee": {
+   "km": 18556,
+   "abschnitte": 27609,
+   "orte": 244,
+   "tank": 514
+  },
+  "lv": {
+   "km": 24842,
+   "abschnitte": 27309,
+   "orte": 1403,
+   "tank": 599
+  },
+  "lt": {
+   "km": 23650,
+   "abschnitte": 36390,
+   "orte": 19337,
+   "tank": 769
+  },
+  "pls": {
+   "km": 62334,
+   "abschnitte": 144938,
+   "orte": 14887,
+   "tank": 3708
+  },
+  "pln": {
+   "km": 95832,
+   "abschnitte": 184178,
+   "orte": 33390,
+   "tank": 4932
+  },
+  "cz": {
+   "km": 62455,
+   "abschnitte": 119812,
+   "orte": 10491,
+   "tank": 3585
+  },
+  "sk": {
+   "km": 20301,
+   "abschnitte": 41026,
+   "orte": 2891,
+   "tank": 1090
+  },
+  "hu": {
+   "km": 37449,
+   "abschnitte": 77465,
+   "orte": 3156,
+   "tank": 1816
+  },
+  "ro": {
+   "km": 77123,
+   "abschnitte": 120823,
+   "orte": 13309,
+   "tank": 2973
+  },
+  "bg": {
+   "km": 27631,
+   "abschnitte": 39210,
+   "orte": 5114,
+   "tank": 1966
+  },
+  "gr": {
+   "km": 95074,
+   "abschnitte": 161912,
+   "orte": 7641,
+   "tank": 6154
+  },
+  "ba": {
+   "km": 17760,
+   "abschnitte": 20960,
+   "orte": 5155,
+   "tank": 1031
+  },
+  "rs": {
+   "km": 27512,
+   "abschnitte": 56199,
+   "orte": 4317,
+   "tank": 1547
+  },
+  "me": {
+   "km": 4534,
+   "abschnitte": 7108,
+   "orte": 1012,
+   "tank": 119
+  },
+  "xk": {
+   "km": 5233,
+   "abschnitte": 8955,
+   "orte": 1520,
+   "tank": 638
+  },
+  "mk": {
+   "km": 7092,
+   "abschnitte": 10917,
+   "orte": 1562,
+   "tank": 370
+  },
+  "al": {
+   "km": 9231,
+   "abschnitte": 13613,
+   "orte": 3036,
+   "tank": 1082
+  },
+  "md": {
+   "km": 11538,
+   "abschnitte": 14194,
+   "orte": 1678,
+   "tank": 806
+  },
+  "ad": {
+   "km": 314,
+   "abschnitte": 1461,
+   "orte": 41,
+   "tank": 61
+  },
+  "cy": {
+   "km": 7198,
+   "abschnitte": 18766,
+   "orte": 510,
+   "tank": 428
+  },
+  "mt": {
+   "km": 791,
+   "abschnitte": 5289,
+   "orte": 77,
+   "tank": 77
+  }
+ }
+}
