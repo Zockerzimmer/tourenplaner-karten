@@ -1,0 +1,46 @@
+name: Karten bauen
+on:
+  schedule:
+    - cron: '17 1 2 * *' # am 2. jedes Monats
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: karten
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: true
+      max-parallel: 4
+      matrix:
+        gebiet: [basis, at, ch, itn itm its sar, si, hr, frs fro kor, frw frm, frn frp, esn esw esm ess bal, pt]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: bash bau.sh ${{ matrix.gebiet }}
+      - id: name
+        run: echo "n=$(echo '${{ matrix.gebiet }}' | tr ' ' '-')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'karte-${{ steps.name.outputs.n }}', path: aus, retention-days: 3, if-no-files-found: error }
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    permissions: { contents: write, pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.p.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'karte-*', path: aus, merge-multiple: true }
+      - run: node liste.js aus stand.json
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: aus }
+      - id: p
+        uses: actions/deploy-pages@v4
+      # Der neue Stand wird festgehalten: Vergleich fuer das naechste Mal, und der Zeitplan bleibt aktiv
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stand.json; git diff --cached --quiet || { git commit -qm "Kartenstand $(date +%F)"; git push -q; }
