@@ -7,9 +7,12 @@ on:
       gebiete:
         description: 'Leer: alles. Sonst nur diese Gebiete, Teile mit Komma getrennt, z. B. basis,cz sk'
         default: ''
+      dazu:
+        description: 'Nummern frueherer Laeufe, deren fertige Gebiete mitverwendet werden, mit Leerzeichen getrennt'
+        default: ''
 permissions:
   contents: read
-concurrency: karten
+concurrency: karten${{ inputs.gebiete && '-teil' }}
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -50,12 +53,17 @@ jobs:
     needs: bauen
     if: ${{ !cancelled() && needs.bauen.result != 'skipped' }}
     runs-on: ubuntu-latest
-    permissions: { contents: write, pages: write, id-token: write }
+    permissions: { contents: write, pages: write, id-token: write, actions: read }
     environment: { name: github-pages, url: '${{ steps.p.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - if: inputs.dazu
+        env: { DAZU: '${{ inputs.dazu }}', GH_TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir -p aus
+          for r in $DAZU; do [[ $r =~ ^[0-9]+$ ]] || exit 1; gh run download "$r" -p 'karte-*' -D "frueher/$r"; find "frueher/$r" -type f -exec mv -f {} aus/ \;; done
       - uses: actions/download-artifact@v4
         with: { pattern: 'karte-*', path: aus, merge-multiple: true }
       - run: node liste.js aus stand.json https://zockerzimmer.github.io/tourenplaner-karten/

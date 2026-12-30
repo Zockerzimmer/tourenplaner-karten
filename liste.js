@@ -11,4 +11,5 @@ for(const k of fehlt){const a=alt[k],K=netz&&netz.f===F&&(k==='grund'?netz.GK:ne
 const ohne=MUSS.filter(k=>!G[k]);if(ohne.length)throw Error('Es fehlen: '+ohne.join(', '));
 const stand=process.env.STAND||new Date().toISOString().slice(0,10),L={f:F,stand,GK:G.grund.karte,LP:{},OP:{},HP:{}},DA=SOLL.filter(k=>G[k]);for(const k of DA){const g=G[k];if(k!=='grund')L.LP[k]={n:g.n,t:g.t,nb:g.nb,...g.karte};L.OP[k]=g.ort;L.HP[k]=g.hoehe}
 fs.writeFileSync(O+'/karten.json',JSON.stringify(L));fs.writeFileSync('stand.json',JSON.stringify({stand,g:Object.fromEntries(DA.map(k=>[k,{km:G[k].km,abschnitte:G[k].abschnitte,orte:G[k].orte,tank:G[k].tank}]))},null,1)+'\n');
+const D_=new Set(['karten.json']);for(const g of Object.values(G))for(const x of['karte','ort','hoehe'])D_.add(g[x].d);for(const f of fs.readdirSync(O))if(!D_.has(f))fs.rmSync(O+'/'+f);
 const mb=fs.readdirSync(O).reduce((s,f)=>s+fs.statSync(O+'/'+f).size,0)/1e6;if(mb>900)throw Error('Zu gross fuer GitHub Pages: '+mb.toFixed(0)+' MB');console.log(DA.length,'von',SOLL.length,'Gebieten, Stand',stand,mb.toFixed(0),'MB')})().catch(e=>{console.error(e.message);process.exit(1)});
